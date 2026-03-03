@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nimala ❤️ Varadanam — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Pinyon+Script&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold2:#E8C96A;--gold3:#F5E1A0;--gold-glow:rgba(201,168,76,0.35);
+  --cream:#FDF8F0;--blush:#FAF0EC;--ivory:#FFFDF7;
+  --text-dark:#3D2B1F;--text-mid:#7A5C3E;--text-light:#B09070;
+  --border:rgba(201,168,76,0.45);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--cream);font-family:'Cormorant Garamond',serif;touch-action:none;user-select:none}
+
+/* ═══════════════════════════════════════════
+   OPENING SCREEN — Mandala
+═══════════════════════════════════════════ */
+#opening{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(ellipse at center,#FDF8F0 0%,#F5EDD8 60%,#EDD8B0 100%);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  transition:opacity 1.4s ease;
+}
+#opening.fade-out{opacity:0;pointer-events:none}
+
+/* Vignette overlay */
+#opening::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 40%,rgba(100,60,0,0.18) 100%);
+  pointer-events:none;
+}
+
+/* Floating ambient orbs */
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:orbFloat ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);opacity:0.4}50%{transform:translateY(-20px) scale(1.08);opacity:0.7}}
+
+#tap-text{
+  position:absolute;bottom:60px;
+  font-family:'Cinzel',serif;font-size:12px;letter-spacing:5px;
+  color:var(--gold);text-transform:uppercase;
+  animation:tapPulse 2.2s ease-in-out infinite;
+  z-index:10;
+}
+@keyframes tapPulse{0%,100%{opacity:0.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+
+/* ── Mandala Canvas ── */
+#mandala-wrap{position:relative;width:320px;height:320px}
+#mandalaCanvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* Center jewel */
+#center-jewel{
+  position:absolute;top:50%;left:50%;
+  width:28px;height:28px;
+  transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(circle,#FFF8DC,#E8C96A,#C9A84C);
+  border-radius:50%;
+  box-shadow:0 0 20px 8px rgba(201,168,76,0.7),0 0 40px 16px rgba(201,168,76,0.3);
+  transition:transform 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:5;
+}
+#center-jewel.bloom{transform:translate(-50%,-50%) scale(1)}
+
+/* ═══════════════════════════════════════════
+   MAIN INVITATION — Floral Garden Luxury
+═══════════════════════════════════════════ */
+#invitation{
+  position:fixed;inset:0;z-index:50;
+  overflow-y:auto;overflow-x:hidden;
+  opacity:0;pointer-events:none;
+  background:var(--ivory);
+  transition:opacity 1.2s ease;
+  -webkit-overflow-scrolling:touch;
+}
+#invitation.visible{opacity:1;pointer-events:all}
+
+/* Gold border frame */
+.inv-frame{
+  min-height:100vh;
+  position:relative;
+  padding:32px 24px 60px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.06) 0%,transparent 60%),
+    var(--ivory);
+}
+.inv-frame::before{
+  content:'';position:absolute;inset:14px;
+  border:1.2px solid var(--border);pointer-events:none;z-index:0;
+}
+.inv-frame::after{
+  content:'';position:absolute;inset:20px;
+  border:0.5px solid rgba(201,168,76,0.2);pointer-events:none;z-index:0;
+}
+
+/* ── Floral Corners (SVG inline) ── */
+.corner-floral{
+  position:absolute;width:110px;height:110px;pointer-events:none;z-index:1;
+}
+.corner-floral.tl{top:0;left:0}
+.corner-floral.br{bottom:0;right:0;transform:rotate(180deg)}
+.corner-floral.tr{top:0;right:0;transform:scaleX(-1)}
+.corner-floral.bl{bottom:0;left:0;transform:scaleY(-1)}
+
+/* ── Section spacing ── */
+.section{position:relative;z-index:2;text-align:center;padding:16px 8px}
+
+/* ── Opening badge ── */
+.bismillah{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:6px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:6px;
+  opacity:0;animation:riseIn 1s ease 0.3s forwards;
+}
+.divider-line{
+  width:80px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:8px auto;
+}
+
+/* ── Names ── */
+.names-section{padding:20px 8px 10px}
+.bride-name,.groom-name{
+  font-family:'Pinyon Script',cursive;
+  font-size:clamp(54px,13vw,80px);
+  background:linear-gradient(135deg,#8B6914 0%,#C9A84C 35%,#F0D878 55%,#C9A84C 80%,#8B6914 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.05;
+  filter:drop-shadow(0 2px 8px rgba(201,168,76,0.3));
+}
+.union-divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:4px 0;
+}
+.union-divider::before,.union-divider::after{
+  content:'';flex:1;max-width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.union-divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.heart-icon{font-size:22px;color:#C0392B;animation:heartbeat 1.8s ease-in-out infinite;display:inline-block}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+.couple-subtitle{
+  font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:5px;
+  color:var(--text-light);text-transform:uppercase;margin-top:10px;
+}
+
+/* ── Event details cards ── */
+.cards-section{padding:16px 8px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:0 auto}
+.event-card{
+  background:linear-gradient(135deg,rgba(253,248,240,0.9),rgba(250,240,236,0.9));
+  border:1px solid rgba(201,168,76,0.3);
+  border-radius:14px;padding:16px 12px;text-align:center;
+  box-shadow:0 4px 20px rgba(201,168,76,0.08);
+  position:relative;overflow:hidden;
+}
+.event-card::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.12),transparent);
+}
+.card-icon{font-size:22px;margin-bottom:6px;display:block}
+.card-label{
+  font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;
+  color:var(--text-light);text-transform:uppercase;margin-bottom:4px;
+}
+.card-value{
+  font-family:'Cormorant Garamond',serif;font-size:15px;
+  font-weight:600;color:var(--text-dark);line-height:1.3;
+}
+.card-sub{font-size:11px;color:var(--text-mid);margin-top:2px;font-style:italic}
+
+/* Full-width card */
+.event-card-wide{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(232,201,106,0.06));
+  border:1px solid rgba(201,168,76,0.35);
+  border-radius:14px;padding:14px 16px;text-align:center;
+}
+
+/* ── Mandala ornament divider ── */
+.mandala-divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin:20px auto;
+}
+.mandala-divider canvas{width:50px;height:50px}
+
+/* ── Message section ── */
+.message-section{
+  padding:16px 16px;max-width:320px;margin:0 auto;text-align:center;
+}
+.message-text{
+  font-family:'Cormorant Garamond',serif;font-size:15px;
+  font-style:italic;color:var(--text-mid);line-height:1.8;
+}
+.message-sig{
+  font-family:'Pinyon Script',cursive;font-size:30px;
+  color:var(--gold);margin-top:10px;
+  filter:drop-shadow(0 1px 6px rgba(201,168,76,0.35));
+}
+
+
+
+
+  50%{background-position:100% 50%}
+}
+
+
+/* ── Footer ── */
+.footer-section{
+  padding:12px 8px 30px;
+  font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;
+  color:rgba(180,140,80,0.5);text-transform:uppercase;text-align:center;
+}
+
+/* ── Floating petals ── */
+#petal-layer{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.petal{
+  position:absolute;top:-30px;border-radius:50% 0 50% 0;opacity:0.75;
+  animation:petalFall linear forwards;
+}
+@keyframes petalFall{
+  0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:0.75}
+  100%{transform:translateY(110vh) rotate(540deg) translateX(var(--sw));opacity:0}
+}
+@keyframes petalBurstFall{
+  0%  {transform:translateY(-20px) rotate(0deg) translateX(0) scale(1);opacity:0}
+  5%  {opacity:1}
+  80% {opacity:0.85}
+  100%{transform:translateY(108vh) rotate(var(--rot)) translateX(var(--sw)) scale(0.4);opacity:0}
+}
+@keyframes sparkle{
+  0%  {transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:1}
+  60% {opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1.8) rotate(180deg);opacity:0}
+}
+.scratch-sparkle{
+  position:absolute;pointer-events:none;z-index:10;
+  width:16px;height:16px;
+  background:radial-gradient(circle,#FFF8DC 0%,#E8C96A 55%,transparent 100%);
+  border-radius:50%;
+  animation:sparkle 0.5s ease-out forwards;
+}
+
+/* ── Rise-in animation for sections ── */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.rise{opacity:0;animation:riseIn 0.9s ease forwards}
+
+/* ── Mini mandala for ornament ── */
+.mini-mandala-canvas{width:44px;height:44px;display:block}
+</style>
+</head>
+<body>
+
+<!-- Floating petal layer (active throughout) -->
+<div id="petal-layer"></div>
+
+<!-- ═══════════ OPENING SCREEN ═══════════ -->
+<div id="opening">
+  <!-- Ambient orbs -->
+  <div class="orb" style="width:180px;height:180px;top:8%;left:5%;background:radial-gradient(circle,rgba(201,168,76,0.12),transparent);animation-duration:6s;animation-delay:0s"></div>
+  <div class="orb" style="width:120px;height:120px;top:15%;right:8%;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent);animation-duration:8s;animation-delay:1s"></div>
+  <div class="orb" style="width:200px;height:200px;bottom:10%;left:15%;background:radial-gradient(circle,rgba(232,201,106,0.1),transparent);animation-duration:7s;animation-delay:2s"></div>
+  <div class="orb" style="width:90px;height:90px;bottom:20%;right:5%;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent);animation-duration:9s;animation-delay:0.5s"></div>
+
+  <div id="mandala-wrap">
+    <canvas id="mandalaCanvas" width="320" height="320"></canvas>
+    <div id="center-jewel"></div>
+  </div>
+
+  <div id="tap-text">Tap to Begin</div>
+</div>
+
+<!-- ═══════════ MAIN INVITATION ═══════════ -->
+<div id="invitation">
+  <div class="inv-frame">
+
+    <!-- Floral corner SVGs -->
+    <svg class="corner-floral tl" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.75" fill="none" stroke="#C9A84C" stroke-width="0.8">
+        <!-- Stem lines -->
+        <path d="M5,105 Q20,60 55,55" stroke-width="1"/>
+        <path d="M5,105 Q50,80 55,55" stroke-width="0.6"/>
+        <!-- Main flowers -->
+        <circle cx="55" cy="55" r="8" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="1"/>
+        <circle cx="55" cy="55" r="4" fill="rgba(201,168,76,0.4)"/>
+        <!-- Petals around main flower -->
+        <ellipse cx="55" cy="43" rx="4" ry="7" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="55" cy="67" rx="4" ry="7" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="43" cy="55" rx="7" ry="4" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="67" cy="55" rx="7" ry="4" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="46" cy="46" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(-45 46 46)"/>
+        <ellipse cx="64" cy="46" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(45 64 46)"/>
+        <ellipse cx="46" cy="64" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(45 46 64)"/>
+        <ellipse cx="64" cy="64" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(-45 64 64)"/>
+        <!-- Secondary buds -->
+        <circle cx="28" cy="82" r="5" fill="rgba(201,168,76,0.12)" stroke="#C9A84C" stroke-width="0.8"/>
+        <circle cx="28" cy="82" r="2.5" fill="rgba(201,168,76,0.35)"/>
+        <ellipse cx="28" cy="74" rx="3" ry="5" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="28" cy="90" rx="3" ry="5" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="20" cy="82" rx="5" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="36" cy="82" rx="5" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <!-- Tiny leaves -->
+        <path d="M15,92 Q20,80 28,82" fill="rgba(201,168,76,0.1)" stroke="#C9A84C" stroke-width="0.5"/>
+        <path d="M35,72 Q42,68 55,55" fill="rgba(201,168,76,0.1)" stroke="#C9A84C" stroke-width="0.5"/>
+        <!-- Border lines -->
+        <line x1="5" y1="5" x2="30" y2="5" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="5" y1="5" x2="5" y2="30" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="5" y1="5" x2="18" y2="18" stroke="#C9A84C" stroke-width="0.6"/>
+        <circle cx="5" cy="5" r="2.5" fill="rgba(201,168,76,0.6)"/>
+        <circle cx="30" cy="5" r="1.5" fill="rgba(201,168,76,0.4)"/>
+        <circle cx="5" cy="30" r="1.5" fill="rgba(201,168,76,0.4)"/>
+      </g>
+    </svg>
+    <svg class="corner-floral br" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.75" fill="none" stroke="#C9A84C" stroke-width="0.8">
+        <path d="M5,105 Q20,60 55,55" stroke-width="1"/>
+        <path d="M5,105 Q50,80 55,55" stroke-width="0.6"/>
+        <circle cx="55" cy="55" r="8" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="1"/>
+        <circle cx="55" cy="55" r="4" fill="rgba(201,168,76,0.4)"/>
+        <ellipse cx="55" cy="43" rx="4" ry="7" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="55" cy="67" rx="4" ry="7" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="43" cy="55" rx="7" ry="4" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="67" cy="55" rx="7" ry="4" fill="rgba(232,201,106,0.3)" stroke="#C9A84C" stroke-width="0.6"/>
+        <ellipse cx="46" cy="46" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(-45 46 46)"/>
+        <ellipse cx="64" cy="46" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(45 64 46)"/>
+        <ellipse cx="46" cy="64" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(45 46 64)"/>
+        <ellipse cx="64" cy="64" rx="4" ry="7" fill="rgba(245,225,160,0.25)" stroke="#C9A84C" stroke-width="0.5" transform="rotate(-45 64 64)"/>
+        <circle cx="28" cy="82" r="5" fill="rgba(201,168,76,0.12)" stroke="#C9A84C" stroke-width="0.8"/>
+        <circle cx="28" cy="82" r="2.5" fill="rgba(201,168,76,0.35)"/>
+        <ellipse cx="28" cy="74" rx="3" ry="5" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="28" cy="90" rx="3" ry="5" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="20" cy="82" rx="5" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="36" cy="82" rx="5" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <path d="M15,92 Q20,80 28,82" fill="rgba(201,168,76,0.1)" stroke="#C9A84C" stroke-width="0.5"/>
+        <path d="M35,72 Q42,68 55,55" fill="rgba(201,168,76,0.1)" stroke="#C9A84C" stroke-width="0.5"/>
+        <line x1="5" y1="5" x2="30" y2="5" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="5" y1="5" x2="5" y2="30" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="5" y1="5" x2="18" y2="18" stroke="#C9A84C" stroke-width="0.6"/>
+        <circle cx="5" cy="5" r="2.5" fill="rgba(201,168,76,0.6)"/>
+        <circle cx="30" cy="5" r="1.5" fill="rgba(201,168,76,0.4)"/>
+        <circle cx="5" cy="30" r="1.5" fill="rgba(201,168,76,0.4)"/>
+      </g>
+    </svg>
+    <svg class="corner-floral tr" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.6" fill="none" stroke="#C9A84C" stroke-width="0.8">
+        <path d="M5,105 Q20,60 55,55" stroke-width="1"/>
+        <circle cx="55" cy="55" r="6" fill="rgba(201,168,76,0.12)" stroke="#C9A84C" stroke-width="0.8"/>
+        <circle cx="55" cy="55" r="3" fill="rgba(201,168,76,0.3)"/>
+        <ellipse cx="55" cy="45" rx="3" ry="6" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="55" cy="65" rx="3" ry="6" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="45" cy="55" rx="6" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="65" cy="55" rx="6" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <line x1="5" y1="5" x2="30" y2="5" stroke="#C9A84C" stroke-width="1"/>
+        <line x1="5" y1="5" x2="5" y2="30" stroke="#C9A84C" stroke-width="1"/>
+        <circle cx="5" cy="5" r="2" fill="rgba(201,168,76,0.5)"/>
+      </g>
+    </svg>
+    <svg class="corner-floral bl" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.6" fill="none" stroke="#C9A84C" stroke-width="0.8">
+        <path d="M5,105 Q20,60 55,55" stroke-width="1"/>
+        <circle cx="55" cy="55" r="6" fill="rgba(201,168,76,0.12)" stroke="#C9A84C" stroke-width="0.8"/>
+        <circle cx="55" cy="55" r="3" fill="rgba(201,168,76,0.3)"/>
+        <ellipse cx="55" cy="45" rx="3" ry="6" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="55" cy="65" rx="3" ry="6" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="45" cy="55" rx="6" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <ellipse cx="65" cy="55" rx="6" ry="3" fill="rgba(232,201,106,0.2)" stroke="#C9A84C" stroke-width="0.5"/>
+        <line x1="5" y1="5" x2="30" y2="5" stroke="#C9A84C" stroke-width="1"/>
+        <line x1="5" y1="5" x2="5" y2="30" stroke="#C9A84C" stroke-width="1"/>
+        <circle cx="5" cy="5" r="2" fill="rgba(201,168,76,0.5)"/>
+      </g>
+    </svg>
+
+    <!-- ── Section: Opening ── -->
+    <div class="section" style="padding-top:40px">
+      <div class="bismillah">✦ With Blessings & Joy ✦</div>
+      <div class="divider-line"></div>
+      <p class="rise" style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--text-light);text-transform:uppercase;animation-delay:0.2s">Together with their families</p>
+    </div>
+
+    <!-- ── Section: Names ── -->
+    <div class="section names-section rise" style="animation-delay:0.4s">
+      <div class="bride-name">Nimala</div>
+      <div class="union-divider"><span class="heart-icon">♥</span></div>
+      <div class="groom-name">Varadanam</div>
+      <div class="couple-subtitle">Request the pleasure of your company</div>
+    </div>
+
+    <div class="divider-line rise" style="animation-delay:0.6s;margin:8px auto"></div>
+
+    <!-- ── Section: Event Details ── -->
+    <div class="section cards-section rise" style="animation-delay:0.9s">
+      <div class="bismillah" style="opacity:1;margin-bottom:14px">✦ Wedding Celebrations ✦</div>
+      <div class="cards-grid">
+        <!-- Scratch card for Date -->
+        <div class="event-card" id="scratch-card-wrap" style="padding:0;overflow:hidden;position:relative;cursor:crosshair">
+          <!-- Revealed content beneath -->
+          <div id="scratch-reveal" style="padding:16px 12px;text-align:center;background:linear-gradient(135deg,#FFF8DC,#FDF0C8);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+            <span style="font-size:22px">🗓</span>
+            <div class="card-label">Date</div>
+            <div class="card-value">April 14<br>2026</div>
+            <div class="card-sub">Tamil New Year</div>
+          </div>
+          <!-- Scratch overlay canvas -->
+          <canvas id="scratchCanvas" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas>
+          <!-- Hint label -->
+          <div id="scratch-hint" style="position:absolute;bottom:6px;left:0;right:0;text-align:center;font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px;color:rgba(255,255,255,0.85);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,0.4)">✦ SCRATCH TO REVEAL ✦</div>
+        </div>
+        <div class="event-card">
+          <span class="card-icon">⏰</span>
+          <div class="card-label">Time</div>
+          <div class="card-value">8:00 AM</div>
+          <div class="card-sub">Muhurtham</div>
+        </div>
+        <div class="event-card-wide">
+          <span class="card-icon">🛕</span>
+          <div class="card-label">Venue</div>
+          <div class="card-value" style="font-size:17px">Sacred Temple Hall</div>
+          <div class="card-sub">Main Road, City — Reception follows</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-line rise" style="animation-delay:1.1s;margin:16px auto"></div>
+
+    <!-- ── Section: Message ── -->
+    <div class="section message-section rise" style="animation-delay:1.2s">
+      <p class="message-text">
+        "Two souls, one heart — united under the stars and the blessings of our elders. Join us as we begin our forever."
+      </p>
+      <div class="message-sig">Nimala & Varadanam</div>
+    </div>
+</div>
+
+    <!-- ── Footer ── -->
+    <div class="footer-section">
+      ✦ Nimala & Varadanam ✦ April 14, 2026 ✦
+    </div>
+
+  </div><!-- /inv-frame -->
+</div><!-- /invitation -->
+
+<script>
+(function() {
+'use strict';
+
+/* ════════════════════════════════════════════
+   MANDALA DRAWING ENGINE
+   Draws sacred golden mandala, layer by layer,
+   from center outward with circular symmetry.
+════════════════════════════════════════════ */
+const MandalaEngine = (() => {
+  const canvas = document.getElementById('mandalaCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 320, H = 320, CX = 160, CY = 160;
+  const SYMMETRY = 16; // rotational symmetry (like a temple mandala)
+  const TWO_PI = Math.PI * 2;
+
+  // Drawing progress 0→1
+  let progress = 0;
+  let rafHandle = null;
+  let onCompleteCallback = null;
+  let phase = 'idle'; // idle | drawing | blooming | done
+  let bloomProgress = 0;
+
+  // Colour palette — rich gold spectrum
+  const GOLD = [
+    { r: 201, g: 168, b: 76 },  // base gold
+    { r: 232, g: 201, b: 106 }, // bright gold
+    { r: 245, g: 225, b: 140 }, // pale gold
+    { r: 160, g: 120, b: 40 },  // deep gold
+    { r: 255, g: 215, b: 100 }, // warm gold
+  ];
+
+  function goldColor(idx, alpha = 1) {
+    const c = GOLD[idx % GOLD.length];
+    return `rgba(${c.r},${c.g},${c.b},${alpha})`;
+  }
+
+  function goldGrad(r1, r2, a1 = 0.9, a2 = 0.3) {
+    const g = ctx.createRadialGradient(CX, CY, r1, CX, CY, r2);
+    g.addColorStop(0, goldColor(1, a1));
+    g.addColorStop(0.5, goldColor(0, (a1 + a2) / 2));
+    g.addColorStop(1, goldColor(3, a2));
+    return g;
+  }
+
+  /* Draw one full mandala frame at given progress p (0→1) */
+  function drawFrame(p, bloomP) {
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle background glow
+    const bgGlow = ctx.createRadialGradient(CX, CY, 0, CX, CY, 150);
+    bgGlow.addColorStop(0, `rgba(245,225,140,${0.12 * p})`);
+    bgGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(CX, CY);
+
+    const maxR = 148;
+    // Slow gentle rotation of entire mandala
+    const rotAngle = bloomP > 0 ? bloomP * Math.PI * 0.5 : 0;
+    ctx.rotate(rotAngle);
+
+    // ── Layer 1: Outermost ring of lotus petals ──
+    if (p > 0.05) {
+      const lp = Math.min(1, (p - 0.05) / 0.2);
+      drawLotusRing(maxR, 22, 14, SYMMETRY, lp, 0, goldColor(0, 0.55 * lp));
+    }
+
+    // ── Layer 2: Second petal ring ──
+    if (p > 0.18) {
+      const lp = Math.min(1, (p - 0.18) / 0.2);
+      drawLotusRing(maxR * 0.72, 16, 11, SYMMETRY, lp, Math.PI / SYMMETRY, goldColor(1, 0.65 * lp));
+    }
+
+    // ── Layer 3: Geometric star ring ──
+    if (p > 0.32) {
+      const lp = Math.min(1, (p - 0.32) / 0.18);
+      drawStarRing(maxR * 0.58, 8, lp);
+    }
+
+    // ── Layer 4: Radiating spokes ──
+    if (p > 0.42) {
+      const lp = Math.min(1, (p - 0.42) / 0.2);
+      drawSpokes(maxR * 0.52, 24, lp);
+    }
+
+    // ── Layer 5: Inner diamond ring ──
+    if (p > 0.55) {
+      const lp = Math.min(1, (p - 0.55) / 0.18);
+      drawDiamondRing(maxR * 0.42, 12, 10, lp);
+    }
+
+    // ── Layer 6: Intricate dot band ──
+    if (p > 0.65) {
+      const lp = Math.min(1, (p - 0.65) / 0.15);
+      drawDotRing(maxR * 0.30, 32, 2.8, lp);
+    }
+
+    // ── Layer 7: Inner petal ring ──
+    if (p > 0.75) {
+      const lp = Math.min(1, (p - 0.75) / 0.15);
+      drawLotusRing(maxR * 0.22, 10, 8, 12, lp, 0, goldColor(2, 0.7 * lp));
+    }
+
+    // ── Layer 8: Circle rings ──
+    if (p > 0.85) {
+      const lp = Math.min(1, (p - 0.85) / 0.1);
+      drawCircleRings(lp);
+    }
+
+    // ── Center jewel ──
+    if (p > 0.9) {
+      const cp = Math.min(1, (p - 0.9) / 0.1);
+      drawCenterFlower(cp);
+    }
+
+    // ── Bloom: sacred doors opening ──
+    if (bloomP > 0) {
+      drawBloomDoors(bloomP);
+    }
+
+    ctx.restore();
+
+    // Outer decorative border ring (drawn in canvas space, not rotated)
+    if (p > 0.08) {
+      const bp = Math.min(1, (p - 0.08) / 0.3);
+      ctx.save();
+      ctx.translate(CX, CY);
+      // Dashed outer circle
+      ctx.beginPath();
+      ctx.setLineDash([4, 6]);
+      ctx.arc(0, 0, maxR + 8, -Math.PI / 2, -Math.PI / 2 + TWO_PI * bp);
+      ctx.strokeStyle = goldColor(0, 0.4 * bp);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Solid outer circle
+      ctx.beginPath();
+      ctx.arc(0, 0, maxR + 14, -Math.PI / 2, -Math.PI / 2 + TWO_PI * bp);
+      ctx.strokeStyle = goldColor(1, 0.25 * bp);
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ── Lotus petal ring ── */
+  function drawLotusRing(radius, petalH, petalW, count, p, angleOffset, fillColor) {
+    const drawCount = Math.ceil(count * p);
+    for (let i = 0; i < drawCount; i++) {
+      const angle = (TWO_PI / count) * i + angleOffset;
+      const lastFrac = (i === drawCount - 1) ? (count * p - Math.floor(count * p)) || 1 : 1;
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.translate(0, -radius + petalH * 0.5);
+      ctx.scale(1, lastFrac);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, petalW * 0.5, petalH * 0.5, 0, 0, TWO_PI);
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+      // Inner highlight
+      ctx.beginPath();
+      ctx.ellipse(0, -petalH * 0.1, petalW * 0.25, petalH * 0.25, 0, 0, TWO_PI);
+      ctx.fillStyle = goldColor(2, 0.25);
+      ctx.fill();
+      // Outline
+      ctx.beginPath();
+      ctx.ellipse(0, 0, petalW * 0.5, petalH * 0.5, 0, 0, TWO_PI);
+      ctx.strokeStyle = goldColor(0, 0.5);
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ── 8-pointed star ring ── */
+  function drawStarRing(radius, points, p) {
+    const count = 8;
+    const drawC = Math.ceil(count * p);
+    for (let i = 0; i < drawC; i++) {
+      const angle = (TWO_PI / count) * i;
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.translate(0, -radius);
+      // Draw a small star shape
+      const outer = 18, inner = 8, nPts = 8;
+      ctx.beginPath();
+      for (let j = 0; j < nPts * 2; j++) {
+        const r = j % 2 === 0 ? outer : inner;
+        const a = (Math.PI / nPts) * j - Math.PI / 2;
+        j === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r)
+                : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, outer);
+      sg.addColorStop(0, goldColor(2, 0.8));
+      sg.addColorStop(1, goldColor(3, 0.3));
+      ctx.fillStyle = sg;
+      ctx.fill();
+      ctx.strokeStyle = goldColor(0, 0.6);
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ── Radiating spokes ── */
+  function drawSpokes(maxLen, count, p) {
+    const drawCount = Math.ceil(count * p);
+    for (let i = 0; i < drawCount; i++) {
+      const angle = (TWO_PI / count) * i;
+      ctx.save();
+      ctx.rotate(angle);
+      const lineP = (i < drawCount - 1) ? 1 : (count * p - Math.floor(count * p)) || 1;
+      ctx.beginPath();
+      ctx.moveTo(0, -16);
+      ctx.lineTo(0, -maxLen * lineP);
+      ctx.strokeStyle = goldColor(i % 3, 0.45);
+      ctx.lineWidth = i % 4 === 0 ? 1.2 : 0.6;
+      ctx.stroke();
+      // Small diamond at tip
+      if (lineP > 0.9) {
+        ctx.save();
+        ctx.translate(0, -maxLen);
+        ctx.rotate(Math.PI / 4);
+        ctx.beginPath();
+        ctx.rect(-3, -3, 6, 6);
+        ctx.fillStyle = goldColor(1, 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+
+  /* ── Diamond ring ── */
+  function drawDiamondRing(radius, size, count, p) {
+    const drawCount = Math.ceil(count * p);
+    for (let i = 0; i < drawCount; i++) {
+      const angle = (TWO_PI / count) * i;
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.translate(0, -radius);
+      ctx.rotate(Math.PI / 4);
+      ctx.beginPath();
+      ctx.rect(-size * 0.5, -size * 0.5, size, size);
+      ctx.fillStyle = goldColor(i % 2, 0.4);
+      ctx.fill();
+      ctx.strokeStyle = goldColor(0, 0.7);
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ── Dot ring ── */
+  function drawDotRing(radius, count, dotR, p) {
+    const drawCount = Math.ceil(count * p);
+    for (let i = 0; i < drawCount; i++) {
+      const angle = (TWO_PI / count) * i;
+      ctx.beginPath();
+      ctx.arc(Math.cos(angle - Math.PI / 2) * radius, Math.sin(angle - Math.PI / 2) * radius, dotR, 0, TWO_PI);
+      ctx.fillStyle = goldColor(i % 3 === 0 ? 1 : 0, 0.6);
+      ctx.fill();
+    }
+  }
+
+  /* ── Circle rings ── */
+  function drawCircleRings(p) {
+    [100, 112, 124, 136].forEach((r, i) => {
+      if (p < i * 0.25) return;
+      const rp = Math.min(1, (p - i * 0.25) / 0.25);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + TWO_PI * rp);
+      ctx.strokeStyle = goldColor(i % 2, 0.3 + i * 0.05);
+      ctx.lineWidth = i % 2 === 0 ? 0.8 : 1.4;
+      ctx.stroke();
+    });
+  }
+
+  /* ── Center 8-petal flower ── */
+  function drawCenterFlower(p) {
+    const nPetals = 8;
+    for (let i = 0; i < nPetals; i++) {
+      const angle = (TWO_PI / nPetals) * i;
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.translate(0, -18);
+      ctx.scale(p, p);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 5, 10, 0, 0, TWO_PI);
+      ctx.fillStyle = goldColor(i % 3, 0.7);
+      ctx.fill();
+      ctx.strokeStyle = goldColor(2, 0.5);
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+    // Center circle
+    ctx.beginPath();
+    ctx.arc(0, 0, 10 * p, 0, TWO_PI);
+    const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, 10);
+    cg.addColorStop(0, goldColor(2, 0.95));
+    cg.addColorStop(0.6, goldColor(0, 0.8));
+    cg.addColorStop(1, goldColor(3, 0.4));
+    ctx.fillStyle = cg;
+    ctx.fill();
+  }
+
+  /* ── Bloom: sacred doors opening outward ── */
+  function drawBloomDoors(p) {
+    // Two semicircles slide apart (left half goes left, right half goes right)
+    const offset = p * 180;
+    const alpha = Math.max(0, 1 - p * 1.5);
+
+    ctx.save();
+    // Left door
+    ctx.save();
+    ctx.translate(-offset, 0);
+    ctx.beginPath();
+    ctx.arc(0, 0, 148, Math.PI / 2, Math.PI * 1.5);
+    const dg1 = ctx.createLinearGradient(-148, 0, 0, 0);
+    dg1.addColorStop(0, `rgba(253,248,240,${alpha})`);
+    dg1.addColorStop(1, `rgba(245,225,140,${alpha * 0.3})`);
+    ctx.fillStyle = dg1;
+    ctx.fill();
+    ctx.restore();
+
+    // Right door
+    ctx.save();
+    ctx.translate(offset, 0);
+    ctx.beginPath();
+    ctx.arc(0, 0, 148, -Math.PI / 2, Math.PI / 2);
+    const dg2 = ctx.createLinearGradient(0, 0, 148, 0);
+    dg2.addColorStop(0, `rgba(245,225,140,${alpha * 0.3})`);
+    dg2.addColorStop(1, `rgba(253,248,240,${alpha})`);
+    ctx.fillStyle = dg2;
+    ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  /* ── Animation loop ── */
+  function animateDrawing(ts, startTs) {
+    const elapsed = ts - startTs;
+    const DRAW_DUR = 4200; // how long drawing phase lasts
+    progress = Math.min(1, elapsed / DRAW_DUR);
+
+    // Ease: slow start, slow end — like sacred ritual
+    const easedP = progress < 0.5
+      ? 2 * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+    drawFrame(easedP, 0);
+
+    if (progress < 1) {
+      rafHandle = requestAnimationFrame(ts2 => animateDrawing(ts2, startTs));
+    } else {
+      // Mandala complete — show center jewel then bloom
+      document.getElementById('center-jewel').classList.add('bloom');
+      phase = 'blooming';
+      setTimeout(startBloom, 800);
+    }
+  }
+
+  function startBloom() {
+    bloomProgress = 0;
+    const BLOOM_DUR = 1200;
+    let startTs = null;
+
+    function bloomLoop(ts) {
+      if (!startTs) startTs = ts;
+      bloomProgress = Math.min(1, (ts - startTs) / BLOOM_DUR);
+      const easedBloom = bloomProgress < 0.5
+        ? 4 * bloomProgress * bloomProgress * bloomProgress
+        : 1 - Math.pow(-2 * bloomProgress + 2, 3) / 2;
+      drawFrame(1, easedBloom);
+
+      if (bloomProgress < 1) {
+        rafHandle = requestAnimationFrame(bloomLoop);
+      } else {
+        phase = 'done';
+        if (onCompleteCallback) onCompleteCallback();
+      }
+    }
+    rafHandle = requestAnimationFrame(bloomLoop);
+  }
+
+  function begin(callback) {
+    if (phase !== 'idle') return;
+    phase = 'drawing';
+    onCompleteCallback = callback;
+    // Draw first frame immediately
+    drawFrame(0.01, 0);
+    rafHandle = requestAnimationFrame(ts => animateDrawing(ts, ts));
+  }
+
+  // Draw idle state (subtle pre-draw — just center glow)
+  function drawIdle() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(CX, CY);
+    // Pulsing center circle
+    const glowR = 20 + Math.sin(Date.now() / 800) * 5;
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, glowR);
+    g.addColorStop(0, 'rgba(245,225,140,0.6)');
+    g.addColorStop(0.6, 'rgba(201,168,76,0.25)');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, glowR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    if (phase === 'idle') rafHandle = requestAnimationFrame(drawIdle);
+  }
+
+  return { begin, drawIdle };
+})();
+
+/* ════════════════════════════════════════════
+   PETAL SYSTEM — Gentle ambient petals
+════════════════════════════════════════════ */
+const PetalSystem = (() => {
+  const layer = document.getElementById('petal-layer');
+  const COLORS = ['#C9A84C','#E8C96A','#F5B8C0','#F9D4A0','#F0C0D0','#FAEAA0','#E8B4B8'];
+  let interval = null;
+
+  function spawn() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    const size = 8 + Math.random() * 10;
+    el.style.cssText = [
+      `left:${Math.random() * 100}vw`,
+      `width:${size}px`,
+      `height:${size * 1.3}px`,
+      `background:${COLORS[Math.floor(Math.random() * COLORS.length)]}`,
+      `border-radius:${Math.random() > 0.5 ? '50% 0 50% 0' : '0 50% 0 50%'}`,
+      `--sw:${(Math.random() - 0.5) * 100}px`,
+      `animation-duration:${4 + Math.random() * 4}s`,
+      `animation-delay:${Math.random() * 0.5}s`,
+      `opacity:${0.5 + Math.random() * 0.4}`,
+    ].join(';');
+    layer.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+
+  function start(rate = 1800) {
+    spawn(); // immediate first petal
+    interval = setInterval(spawn, rate);
+  }
+
+  function accelerate() { clearInterval(interval); start(400); }
+  function slow() { clearInterval(interval); start(2200); }
+
+  return { start, accelerate, slow };
+})();
+
+/* ════════════════════════════════════════════
+   MAIN FLOW CONTROLLER
+════════════════════════════════════════════ */
+const App = (() => {
+  let tapped = false;
+
+  function onMandalaComplete() {
+    // Transition: fade out opening, show invitation
+    const opening = document.getElementById('opening');
+    const inv = document.getElementById('invitation');
+
+    opening.classList.add('fade-out');
+    PetalSystem.accelerate();
+
+    setTimeout(() => {
+      opening.style.display = 'none';
+      inv.classList.add('visible');
+      inv.scrollTop = 0;
+      PetalSystem.slow();
+    }, 1400);
+  }
+
+  function onFirstTap() {
+    if (tapped) return;
+    tapped = true;
+
+    // Fade out tap hint
+    const tapText = document.getElementById('tap-text');
+    tapText.style.transition = 'opacity 0.4s ease';
+    tapText.style.opacity = '0';
+    setTimeout(() => tapText.remove(), 500);
+
+    // Begin mandala
+    MandalaEngine.begin(onMandalaComplete);
+  }
+
+  function init() {
+    // Start idle glow animation
+    MandalaEngine.drawIdle();
+
+    // Start ambient petals
+    PetalSystem.start(2500);
+
+    // Tap listeners
+    const opening = document.getElementById('opening');
+    opening.addEventListener('click', onFirstTap);
+    opening.addEventListener('touchstart', e => { e.preventDefault(); onFirstTap(); }, { passive: false });
+  }
+
+  return { init };
+})();
+App.init();
+
+/* ════════════════════════════════════════════
+   SCRATCH CARD ENGINE — Production Grade
+   • Radial gradient soft brush + lineTo path
+   • Real pixel alpha sampling every 8th pixel
+   • Throttled at 100ms for performance
+   • Sparkle trail while scratching
+   • 50% → petal cascade, 80% → full reveal
+════════════════════════════════════════════ */
+(function initScratchCard() {
+  const wrap   = document.getElementById('scratch-card-wrap');
+  const canvas = document.getElementById('scratchCanvas');
+  const hint   = document.getElementById('scratch-hint');
+  if (!canvas || !wrap) return;
+
+  const ctx = canvas.getContext('2d');
+  let isDrawing    = false;
+  let lastX        = null, lastY = null;
+  let petalsFired  = false;
+  let fullyRevealed= false;
+  let lastCheckMs  = 0;
+  const BRUSH_R    = 32;   // erase radius px
+  const CHECK_MS   = 100;  // pixel-check throttle
+  const SAMPLE_GAP = 8;    // sample every 8th pixel for accuracy + speed
+
+  /* Resize canvas to wrapper dimensions and repaint */
+  function resizeCanvas() {
+    const r = wrap.getBoundingClientRect();
+    const W = Math.round(r.width)  || 144;
+    const H = Math.round(r.height) || 130;
+    if (canvas.width === W && canvas.height === H) return;
+    canvas.width  = W;
+    canvas.height = H;
+    paintSurface();
+  }
+
+  /* Rich golden scratch surface with etched 16-spoke mandala */
+  function paintSurface() {
+    const W = canvas.width, H = canvas.height;
+    ctx.save();
+
+    /* 1. Base gold gradient */
+    const grd = ctx.createLinearGradient(0, 0, W, H);
+    grd.addColorStop(0,    '#9B6F1A');
+    grd.addColorStop(0.25, '#C9A84C');
+    grd.addColorStop(0.5,  '#E8C96A');
+    grd.addColorStop(0.75, '#C9A84C');
+    grd.addColorStop(1,    '#8B6914');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 2. Etched mandala (ivory, subtle) */
+    const cx = W / 2, cy = H / 2, maxR = Math.min(W, H) * 0.42;
+    ctx.globalAlpha = 0.14;
+    ctx.strokeStyle = '#FFF8DC';
+    ctx.lineWidth   = 0.9;
+    for (let i = 0; i < 16; i++) {
+      const a = (Math.PI * 2 / 16) * i;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * maxR, cy + Math.sin(a) * maxR);
+      ctx.stroke();
+    }
+    [0.35, 0.6, 0.85, 1].forEach(rf => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR * rf, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    /* 3. Dot accents at outer ring */
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = '#FFF8DC';
+    for (let i = 0; i < 16; i++) {
+      const a = (Math.PI * 2 / 16) * i;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * maxR * 0.85, cy + Math.sin(a) * maxR * 0.85, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* 4. Diagonal sheen */
+    ctx.globalAlpha = 1;
+    const sheen = ctx.createLinearGradient(0, 0, W * 0.6, H * 0.6);
+    sheen.addColorStop(0,   'rgba(255,255,230,0.30)');
+    sheen.addColorStop(0.5, 'rgba(255,248,200,0.10)');
+    sheen.addColorStop(1,   'transparent');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.restore();
+  }
+
+  /* Convert pointer event → canvas pixel coordinates */
+  function canvasXY(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src  = e.touches ? e.touches[0] : e;
+    return [
+      (src.clientX - rect.left) * (canvas.width  / rect.width),
+      (src.clientY - rect.top)  * (canvas.height / rect.height)
+    ];
+  }
+
+  /* Soft radial brush — walks along drag path for seamless coverage */
+  function eraseTo(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+
+    if (lastX !== null) {
+      /* Walk along the segment and stamp brush circles every 40% of radius */
+      const dx = x - lastX, dy = y - lastY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const steps = Math.max(1, Math.ceil(dist / (BRUSH_R * 0.4)));
+      for (let s = 0; s <= steps; s++) {
+        const t  = s / steps;
+        const bx = lastX + dx * t, by = lastY + dy * t;
+        stampBrush(bx, by);
+      }
+    } else {
+      stampBrush(x, y);
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+    lastX = x; lastY = y;
+    maybeSparkle(x, y);
+    scheduleCheck();
+  }
+
+  function stampBrush(x, y) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, BRUSH_R);
+    g.addColorStop(0,    'rgba(0,0,0,1)');
+    g.addColorStop(0.5,  'rgba(0,0,0,0.95)');
+    g.addColorStop(0.8,  'rgba(0,0,0,0.5)');
+    g.addColorStop(1,    'rgba(0,0,0,0)');
+    ctx.beginPath();
+    ctx.arc(x, y, BRUSH_R, 0, Math.PI * 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
+  /* Occasional gold sparkle at scratch position */
+  function maybeSparkle(cx, cy) {
+    if (Math.random() > 0.40) return;
+    const rect     = canvas.getBoundingClientRect();
+    const wrapRect = wrap.getBoundingClientRect();
+    const scaleX   = rect.width  / canvas.width;
+    const scaleY   = rect.height / canvas.height;
+    const el = document.createElement('div');
+    el.className = 'scratch-sparkle';
+    el.style.left = (rect.left - wrapRect.left + cx * scaleX) + 'px';
+    el.style.top  = (rect.top  - wrapRect.top  + cy * scaleY) + 'px';
+    wrap.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+
+  /* Accurate pixel sampling — every SAMPLE_GAP pixels in both axes */
+  function scheduleCheck() {
+    const now = Date.now();
+    if (now - lastCheckMs < CHECK_MS) return;
+    lastCheckMs = now;
+
+    const W = canvas.width, H = canvas.height;
+    const data = ctx.getImageData(0, 0, W, H).data;
+    let cleared = 0, total = 0;
+    for (let row = 0; row < H; row += SAMPLE_GAP) {
+      for (let col = 0; col < W; col += SAMPLE_GAP) {
+        total++;
+        if (data[(row * W + col) * 4 + 3] < 64) cleared++;
+      }
+    }
+    const pct = total > 0 ? cleared / total : 0;
+
+    /* Fade hint as user scratches */
+    if (hint) hint.style.opacity = String(Math.max(0, 1 - pct * 2.4));
+
+    /* Milestone: 50% → petal cascade */
+    if (!petalsFired && pct >= 0.50) {
+      petalsFired = true;
+      triggerPetalCascade();
+    }
+
+    /* Milestone: 80% → cinematic full reveal */
+    if (!fullyRevealed && pct >= 0.80) {
+      fullyRevealed = true;
+      fullyReveal();
+    }
+  }
+
+  function fullyReveal() {
+    if (hint) { hint.style.transition = 'opacity 0.3s'; hint.style.opacity = '0'; }
+    canvas.style.transition = 'opacity 0.75s cubic-bezier(0.4,0,0.2,1)';
+    canvas.style.opacity = '0';
+    setTimeout(() => { canvas.style.display = 'none'; }, 800);
+    const card = document.getElementById('scratch-reveal');
+    if (card) {
+      card.style.transition = 'background 0.5s, box-shadow 0.5s';
+      card.style.background  = 'linear-gradient(135deg,#FFF8DC,#FDEAA0,#FFF8DC)';
+      card.style.boxShadow   = '0 0 28px 10px rgba(201,168,76,0.5)';
+      setTimeout(() => { if (card) card.style.boxShadow = ''; }, 1500);
+    }
+  }
+
+  /* Input event wiring */
+  function onStart(e) { e.preventDefault(); isDrawing = true; lastX = null; lastY = null; const [x,y] = canvasXY(e); eraseTo(x, y); }
+  function onMove(e)  { e.preventDefault(); if (!isDrawing) return; const [x,y] = canvasXY(e); eraseTo(x, y); }
+  function onEnd()    { isDrawing = false; lastX = null; lastY = null; }
+
+  canvas.addEventListener('mousedown',  onStart, { passive: false });
+  canvas.addEventListener('mousemove',  onMove,  { passive: false });
+  canvas.addEventListener('mouseup',    onEnd);
+  canvas.addEventListener('mouseleave', onEnd);
+  canvas.addEventListener('touchstart', onStart, { passive: false });
+  canvas.addEventListener('touchmove',  onMove,  { passive: false });
+  canvas.addEventListener('touchend',   onEnd,   { passive: false });
+  canvas.addEventListener('touchcancel',onEnd,   { passive: false });
+
+  /* Use ResizeObserver for accurate initial sizing */
+  const ro = new ResizeObserver(() => resizeCanvas());
+  ro.observe(wrap);
+  setTimeout(resizeCanvas, 350);
+})();
+
+/* ════════════════════════════════════════════
+   PETAL CASCADE — cinematic flower rain
+   Triggered at exactly 50% scratch threshold
+   Colors: gold, orange, yellow, red
+   GPU-only: transform + opacity only
+════════════════════════════════════════════ */
+function triggerPetalCascade() {
+  const layer = document.getElementById('petal-layer');
+
+  /* Wedding color palette: gold, orange, yellow, red */
+  const COLORS = [
+    '#C9A84C','#D4A017','#E8C96A','#F5D06A', // golds
+    '#FF8C00','#FFA500','#FF6B00','#E07B00',  // oranges
+    '#FFD700','#FFEC6E','#FFF176','#FFE033',  // yellows
+    '#DC143C','#E53935','#C62828','#FF5252',  // reds
+  ];
+
+  /* Organic petal border-radius shapes */
+  const SHAPES = [
+    '80% 20% 80% 20% / 20% 80% 20% 80%',
+    '50% 50% 30% 70% / 50% 30% 70% 50%',
+    '30% 70% 70% 30% / 30% 30% 70% 70%',
+    '50%',
+    '40% 60% 50% 50% / 60% 40% 60% 40%',
+    '60% 40% 60% 40% / 40% 60% 40% 60%',
+  ];
+
+  /* Two staggered waves for cinematic depth */
+  const waves = [
+    { count: 65, delayBase: 0,   delaySpread: 0.9, durMin: 3.0, durMax: 5.5 },
+    { count: 45, delayBase: 0.5, delaySpread: 0.7, durMin: 2.8, durMax: 4.8 },
+  ];
+
+  waves.forEach(wave => {
+    let n = 0;
+    const iv = setInterval(() => {
+      if (n >= wave.count) { clearInterval(iv); return; }
+      n++;
+
+      const el       = document.createElement('div');
+      const size     = 9 + Math.random() * 14;
+      const startX   = Math.random() * 97;
+      const dur      = wave.durMin + Math.random() * (wave.durMax - wave.durMin);
+      const delay    = wave.delayBase + Math.random() * wave.delaySpread;
+      const swayPx   = (Math.random() - 0.5) * 180;
+      const rotDeg   = 200 + Math.random() * 560;
+      const color    = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const shape    = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+      const aspectH  = size * (0.65 + Math.random() * 0.7);
+
+      el.style.cssText = [
+        'position:absolute',
+        `left:${startX}vw`,
+        `top:-${size + 8}px`,
+        `width:${size}px`,
+        `height:${aspectH}px`,
+        `background:${color}`,
+        `border-radius:${shape}`,
+        `--sw:${swayPx}px`,
+        `--rot:${rotDeg}deg`,
+        `animation:petalBurstFall ${dur}s cubic-bezier(0.22,0.61,0.36,1) ${delay}s both`,
+        'will-change:transform,opacity',
+      ].join(';');
+
+      layer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove(), { once: true });
+    }, 13); // 13ms between spawns → wave fills in ~845ms / 585ms
+  });
+}
+
+})();
+</script>
+</body>
+</html>
